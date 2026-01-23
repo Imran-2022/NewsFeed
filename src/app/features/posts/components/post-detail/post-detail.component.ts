@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { Post } from '../../models/post.model';
 import { PostsStoreService } from '../../services/posts-store.service';
+import { LoggerService } from '../../../../core/services/logger.service';
 
 @Component({
   selector: 'app-post-detail',
@@ -45,15 +46,19 @@ export class PostDetailComponent implements OnInit {
   constructor(
     private readonly route: ActivatedRoute,
     private readonly router: Router,
-    private readonly postsStore: PostsStoreService
+    private readonly postsStore: PostsStoreService,
+    private readonly logger: LoggerService
   ) {}
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.logger.info('PostDetailComponent initialized', { id, instanceId: this.logger.getInstanceId() });
     this.post = this.postsStore.getAll()().find(p => p.id === id);
     if (!this.post) {
-      // Optional: redirect to feed if not found
+      this.logger.warn('Post not found, redirecting to feed', { id });
       this.router.navigate(['/feed']);
+    } else {
+      this.logger.info('Post loaded', this.post);
     }
   }
 }

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
 
 import { CreatePostRequest } from '../../models/post.model';
+import { LoggerService } from '../../../../core/services/logger.service';
 
 @Component({
   selector: 'app-post-form',
@@ -80,13 +81,17 @@ export class PostFormComponent {
 
   form!: FormGroup;
 
-  constructor(private readonly fb: FormBuilder) {
+  constructor(
+    private readonly fb: FormBuilder,
+    private readonly logger: LoggerService
+  ) {
     this.form = this.fb.group({
       userId: [0, [Validators.required, Validators.min(1)]],
       username: ['', Validators.required],
       content: ['', Validators.required],
       imageUrl: [''],
     });
+    this.logger.info('PostFormComponent initialized', { instanceId: this.logger.getInstanceId() });
   }
 
   get userId() { return this.form.controls['userId']; }
@@ -95,7 +100,10 @@ export class PostFormComponent {
   get imageUrl() { return this.form.controls['imageUrl']; }
 
   submit(): void {
-    if (this.form.invalid) return;
+    if (this.form.invalid) {
+      this.logger.warn('Submit attempted but form is invalid', { formValue: this.form.value });
+      return;
+    }
 
     const payload: CreatePostRequest = {
       userId: this.form.value.userId!,
@@ -104,6 +112,7 @@ export class PostFormComponent {
       imageUrl: this.form.value.imageUrl?.trim() || undefined,
     };
 
+    this.logger.info('Post submitted', payload);
     this.postCreated.emit(payload);
     this.form.reset();
   }
