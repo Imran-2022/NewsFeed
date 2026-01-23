@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { CreatePostRequest, Post } from '../../models/post.model';
 import { PostFormComponent } from '../../components/post-form/post-form.component';
 import { PostListComponent } from '../../components/post-list/post-list.component';
+import { PostsStoreService } from '../../services/posts-store.service';
 
 @Component({
   selector: 'app-feed-page',
@@ -29,19 +30,13 @@ import { PostListComponent } from '../../components/post-list/post-list.componen
   `,
 })
 export class FeedPageComponent {
-  posts: Post[] = [];
-  private nextId = 1;
+  constructor(private readonly postsStore: PostsStoreService) {}
+
+  get posts(): Post[] {
+    return this.postsStore.getAll();
+  }
 
   onPostCreated(req: CreatePostRequest): void {
-    const post: Post = {
-      id: this.nextId++,
-      userId: req.userId,
-      username: req.username,
-      content: req.content,
-      imageUrl: req.imageUrl,
-      createdAt: new Date(),
-    };
-
-    this.posts = [post, ...this.posts];
+    this.postsStore.add(req);
   }
 }
