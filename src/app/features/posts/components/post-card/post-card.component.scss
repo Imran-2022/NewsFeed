@@ -28,10 +28,13 @@
 
 .post-card__image {
   width: 100%;
+  max-width: 300px;
+  max-height: 300px;
   display: block;
   border-radius: 12px;
   margin-top: 12px;
   border: 1px solid var(--border);
+  object-fit: cover;
 }
 
 .post-card__footer {

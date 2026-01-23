@@ -45,8 +45,11 @@
 
 .post-detail__image img {
   width: 100%;
+  max-width: 300px;
+  max-height: 300px;
   border-radius: 8px;
   margin-top: 12px;
+  object-fit: cover;
 }
 
 .not-found {

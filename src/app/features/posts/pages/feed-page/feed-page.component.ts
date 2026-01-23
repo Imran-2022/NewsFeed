@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder } from '@angular/forms';
 import { Observable, Subject, interval, map, startWith, takeUntil } from 'rxjs';
 import { FormControl } from '@angular/forms';
+import { Router } from '@angular/router';
 
 import { CreatePostRequest, Post } from '../../models/post.model';
 import { PostFormComponent } from '../../components/post-form/post-form.component';
@@ -27,14 +28,20 @@ import { PostsStoreService } from '../../services/posts-store.service';
 
     <section class="card">
       <div class="card__body">
-        <div class="search-row">
-          <input
-            placeholder="Search posts by username or content..."
-            [formControl]="searchControl"
-            class="search-input"
-          />
-        </div>
-        <app-post-list [posts]="(filteredPosts$ | async) || []" />
+        @if (postsStore.loading()) {
+          <p class="status">Loading posts…</p>
+        } @else if (postsStore.error()) {
+          <p class="status error">Error: {{ postsStore.error() }}</p>
+        } @else {
+          <div class="search-row">
+            <input
+              placeholder="Search posts by username or content..."
+              [formControl]="searchControl"
+              class="search-input"
+            />
+          </div>
+          <app-post-list [posts]="(filteredPosts$ | async) || []" />
+        }
       </div>
     </section>
   `,
@@ -47,13 +54,17 @@ export class FeedPageComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   constructor(
-    private readonly postsStore: PostsStoreService,
-    private readonly fb: FormBuilder
+    public readonly postsStore: PostsStoreService,
+    private readonly fb: FormBuilder,
+    private readonly router: Router
   ) {
     this.searchControl = this.fb.nonNullable.control('');
   }
 
   ngOnInit(): void {
+    // Load posts from API
+    this.postsStore.loadPosts();
+
     // Live clock: update every second
     this.liveTime$ = interval(1000).pipe(
       map(() => new Date().toLocaleTimeString()),
@@ -67,7 +78,7 @@ export class FeedPageComponent implements OnInit, OnDestroy {
         post.username.toLowerCase().includes(query.toLowerCase()) ||
         post.content.toLowerCase().includes(query.toLowerCase())
       )),
-      startWith(this.postsStore.getAll()()),
+      startWith(this.postsStore.getAll()()), // Ensure initial emit with all posts
       takeUntil(this.destroy$)
     );
   }
@@ -79,5 +90,14 @@ export class FeedPageComponent implements OnInit, OnDestroy {
 
   onPostCreated(req: CreatePostRequest): void {
     this.postsStore.add(req);
+    // After API call, navigate to the new post’s detail page
+    // We’ll get the new post from the store after a short delay to ensure the API response updated the signal
+    setTimeout(() => {
+      const posts = this.postsStore.getAll()();
+      const newPost = posts.find(p => p.username === req.username && p.content === req.content);
+      if (newPost) {
+        this.router.navigate(['/posts', newPost.id]);
+      }
+    }, 300);
   }
 }

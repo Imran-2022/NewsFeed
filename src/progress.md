@@ -184,15 +184,3 @@ src/app/
 **Done when:** posts come from HTTP and new posts persist.
 
 ---
-
-## Next Action (Step 3)
-When you’re ready, tell me: **“Start Step 3”**.
-
-Then we’ll create these first:
-- `features/posts/models/post.model.ts`
-- `features/posts/pages/feed-page/feed-page.component.ts`
-- `features/posts/components/post-form/post-form.component.ts`
-- `features/posts/components/post-list/post-list.component.ts`
-- `features/posts/components/post-card/post-card.component.ts`
-
-And wire `/feed` route in `app.routes.ts`.
