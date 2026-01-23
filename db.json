@@ -1,0 +1,35 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "userId": 1,
+      "username": "alice",
+      "content": "Just finished a great Angular tutorial! 🚀",
+      "imageUrl": "https://picsum.photos/seed/angular1/600/400.jpg",
+      "createdAt": "2025-01-23T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "userId": 2,
+      "username": "bob",
+      "content": "Looking forward to the weekend. Any plans?",
+      "imageUrl": "https://picsum.photos/seed/weekend2/600/400.jpg",
+      "createdAt": "2025-01-23T10:15:00.000Z"
+    },
+    {
+      "id": "3",
+      "userId": 1,
+      "username": "alice",
+      "content": "JSON Server is perfect for mock APIs!",
+      "createdAt": "2025-01-23T11:30:00.000Z"
+    },
+    {
+      "id": "4",
+      "userId": 3,
+      "username": "charlie",
+      "content": "Coffee and code.",
+      "imageUrl": "https://picsum.photos/seed/coffee4/600/400.jpg",
+      "createdAt": "2025-01-23T12:45:00.000Z"
+    }
+  ]
+}

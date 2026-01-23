@@ -1,0 +1,55 @@
+.post-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.post-card__user {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.post-card__name {
+  font-weight: 700;
+}
+
+.post-card__meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-card__content {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.post-card__image {
+  width: 100%;
+  max-width: 300px;
+  max-height: 300px;
+  display: block;
+  border-radius: 12px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+.post-card__footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.post-card__link {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.post-card__link:hover {
+  opacity: 0.8;
+}

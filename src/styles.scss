@@ -1,1 +1,40 @@
 /* You can add global styles to this file, and also import other style files */
+@use './ui';
+
+:root {
+   --bg: #0b1220;
+   --surface: #0f1a2e;
+   --surface-2: #13213a;
+   --text: #e8eefc;
+   --muted: #a8b3cf;
+   --border: rgba(255, 255, 255, 0.10);
+   --primary: #7c5cff;
+   --primary-2: #5a3fff;
+   --danger: #ff4d6d;
+   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+   --radius: 14px;
+ }
+
+ *, *::before, *::after {
+   box-sizing: border-box;
+ }
+
+ html, body {
+   height: 100%;
+ }
+
+ body {
+   margin: 0;
+   font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+   background: var(--bg);
+   color: var(--text);
+ }
+
+ a {
+   color: inherit;
+ }
+
+ .container {
+   width: min(980px, calc(100% - 32px));
+   margin: 0 auto;
+ }

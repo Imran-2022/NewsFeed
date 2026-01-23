@@ -1,0 +1,42 @@
+.page-title {
+  margin: 0 0 14px;
+  font-size: 22px;
+  letter-spacing: 0.2px;
+}
+
+.live-time {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 12px;
+}
+
+.search-row {
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 26, 46, 0.65);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.25);
+}
+
+.status {
+  text-align: center;
+  padding: 32px;
+  color: var(--muted);
+}
+
+.status.error {
+  color: var(--danger);
+}
