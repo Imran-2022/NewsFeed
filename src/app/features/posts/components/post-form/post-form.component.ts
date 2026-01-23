@@ -4,6 +4,7 @@ import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angula
 
 import { CreatePostRequest } from '../../models/post.model';
 import { LoggerService } from '../../../../core/services/logger.service';
+import { PostsStoreService } from '../../services/posts-store.service';
 
 @Component({
   selector: 'app-post-form',
@@ -11,35 +12,19 @@ import { LoggerService } from '../../../../core/services/logger.service';
   imports: [CommonModule, ReactiveFormsModule],
   styleUrl: './post-form.component.scss',
   template: `
-    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
-      <div class="form-row">
-        <div class="field">
-          <label class="label" for="userId">User Id</label>
-          <input
-            id="userId"
-            class="control"
-            type="number"
-            formControlName="userId"
-          />
-          <div class="hint">Use a number like 1, 2, 3...</div>
-          <div class="error" *ngIf="userId.invalid && (userId.dirty || userId.touched)">
-            <span *ngIf="userId.errors?.['required']">User Id is required.</span>
-            <span *ngIf="userId.errors?.['min']">User Id must be at least 1.</span>
-          </div>
-        </div>
-
-        <div class="field">
-          <label class="label" for="username">Username</label>
-          <input
-            id="username"
-            class="control"
-            type="text"
-            formControlName="username"
-            placeholder="e.g. imran"
-          />
-          <div class="error" *ngIf="username.invalid && (username.dirty || username.touched)">
-            <span *ngIf="username.errors?.['required']">Username is required.</span>
-          </div>
+    <form class="form" [formGroup]="form">
+      <div class="field">
+        <label class="label" for="username">Username</label>
+        <input
+          id="username"
+          class="control"
+          type="text"
+          formControlName="username"
+          placeholder="e.g. imran"
+        />
+        <div class="error" *ngIf="username.invalid && (username.dirty || username.touched)">
+          <span *ngIf="username.errors?.['required']">Username is required.</span>
+          <span *ngIf="username.errors?.['duplicate']">A post with this username and content already exists.</span>
         </div>
       </div>
 
@@ -54,6 +39,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
         ></textarea>
         <div class="error" *ngIf="content.invalid && (content.dirty || content.touched)">
           <span *ngIf="content.errors?.['required']">Content is required.</span>
+          <span *ngIf="content.errors?.['duplicate']">A post with this username and content already exists.</span>
         </div>
       </div>
 
@@ -69,7 +55,9 @@ import { LoggerService } from '../../../../core/services/logger.service';
       </div>
 
       <div class="actions">
-        <button class="btn btn-primary" type="submit" [disabled]="form.invalid">
+        <small>Form valid: {{ form.valid }}</small>
+        <pre>Form value: {{ form.value | json }}</pre>
+        <button class="btn btn-primary" type="button" [disabled]="form.invalid" (click)="submit()">
           Post
         </button>
       </div>
@@ -83,10 +71,10 @@ export class PostFormComponent {
 
   constructor(
     private readonly fb: FormBuilder,
-    private readonly logger: LoggerService
+    private readonly logger: LoggerService,
+    private readonly postsStore: PostsStoreService
   ) {
     this.form = this.fb.group({
-      userId: [0, [Validators.required, Validators.min(1)]],
       username: ['', Validators.required],
       content: ['', Validators.required],
       imageUrl: [''],
@@ -94,10 +82,19 @@ export class PostFormComponent {
     this.logger.info('PostFormComponent initialized', { instanceId: this.logger.getInstanceId() });
   }
 
-  get userId() { return this.form.controls['userId']; }
   get username() { return this.form.controls['username']; }
   get content() { return this.form.controls['content']; }
   get imageUrl() { return this.form.controls['imageUrl']; }
+
+  duplicateValidator() {
+    return (control: { value: string }) => {
+      if (!control.value) return null;
+      const existing = this.postsStore.getAll()().find(
+        p => p.username === this.form.value.username && p.content === this.form.value.content
+      );
+      return existing ? { duplicate: true } : null;
+    };
+  }
 
   submit(): void {
     if (this.form.invalid) {
@@ -106,7 +103,6 @@ export class PostFormComponent {
     }
 
     const payload: CreatePostRequest = {
-      userId: this.form.value.userId!,
       username: this.form.value.username!.trim(),
       content: this.form.value.content!.trim(),
       imageUrl: this.form.value.imageUrl?.trim() || undefined,

@@ -1,10 +1,14 @@
 export interface Post {
-  id: number;
+  id: string;
   userId: number;
   username: string;
   content: string;
   imageUrl?: string;
-  createdAt: Date;
+  createdAt: string;
 }
 
-export type CreatePostRequest = Omit<Post, 'id' | 'createdAt'>;
+export type CreatePostRequest = {
+  username: string;
+  content: string;
+  imageUrl?: string;
+};

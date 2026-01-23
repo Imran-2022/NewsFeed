@@ -27,25 +27,9 @@
       "id": "4",
       "userId": 3,
       "username": "charlie",
-      "content": "Coffee and code. ☕💻",
+      "content": "Coffee and code.",
       "imageUrl": "https://picsum.photos/seed/coffee4/600/400.jpg",
       "createdAt": "2025-01-23T12:45:00.000Z"
-    },
-    {
-      "id": "e9d2",
-      "userId": 1,
-      "username": "imran",
-      "content": "what's new",
-      "imageUrl": "https://hstu.ac.bd/img/home/slider/up_hstu.jpg",
-      "createdAt": "2026-01-23T17:03:59.731Z"
-    },
-    {
-      "id": "8614",
-      "userId": 1,
-      "username": "12",
-      "content": "12",
-      "imageUrl": "https://hstu.ac.bd/img/home/slider/up_hstu.jpg",
-      "createdAt": "2026-01-23T17:07:58.574Z"
     }
   ]
 }
