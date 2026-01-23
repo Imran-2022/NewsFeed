@@ -1,6 +1,6 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 
 import { CreatePostRequest } from '../../models/post.model';
 
@@ -22,8 +22,13 @@ import { CreatePostRequest } from '../../models/post.model';
             required
             min="1"
             [(ngModel)]="model.userId"
+            #userIdCtrl="ngModel"
           />
           <div class="hint">Use a number like 1, 2, 3...</div>
+          <div class="error" *ngIf="userIdCtrl.invalid && (userIdCtrl.dirty || userIdCtrl.touched)">
+            <span *ngIf="userIdCtrl.errors?.['required']">User Id is required.</span>
+            <span *ngIf="userIdCtrl.errors?.['min']">User Id must be at least 1.</span>
+          </div>
         </div>
 
         <div class="field">
@@ -36,7 +41,11 @@ import { CreatePostRequest } from '../../models/post.model';
             required
             placeholder="e.g. imran"
             [(ngModel)]="model.username"
+            #usernameCtrl="ngModel"
           />
+          <div class="error" *ngIf="usernameCtrl.invalid && (usernameCtrl.dirty || usernameCtrl.touched)">
+            <span *ngIf="usernameCtrl.errors?.['required']">Username is required.</span>
+          </div>
         </div>
       </div>
 
@@ -50,7 +59,11 @@ import { CreatePostRequest } from '../../models/post.model';
           rows="4"
           placeholder="What's happening?"
           [(ngModel)]="model.content"
+          #contentCtrl="ngModel"
         ></textarea>
+        <div class="error" *ngIf="contentCtrl.invalid && (contentCtrl.dirty || contentCtrl.touched)">
+          <span *ngIf="contentCtrl.errors?.['required']">Content is required.</span>
+        </div>
       </div>
 
       <div class="field">
@@ -76,6 +89,8 @@ import { CreatePostRequest } from '../../models/post.model';
 export class PostFormComponent {
   @Output() postCreated = new EventEmitter<CreatePostRequest>();
 
+  @ViewChild('f') form!: NgForm;
+
   model: CreatePostRequest = {
     userId: 0,
     username: '',
@@ -93,11 +108,6 @@ export class PostFormComponent {
 
     this.postCreated.emit(payload);
 
-    this.model = {
-      userId: 0,
-      username: '',
-      content: '',
-      imageUrl: '',
-    };
+    this.form.resetForm();
   }
 }
