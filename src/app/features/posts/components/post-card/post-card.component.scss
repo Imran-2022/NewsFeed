@@ -1,14 +1,3 @@
-.card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.card__body {
-  padding: 16px;
-}
-
 .post-card__header {
   display: flex;
   align-items: center;
