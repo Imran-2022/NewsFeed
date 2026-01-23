@@ -61,13 +61,13 @@ export class FeedPageComponent implements OnInit, OnDestroy {
       takeUntil(this.destroy$)
     );
 
-    // Search-as-you-type: filter posts based on searchControl value
+    // Search-as-you-type: filter posts based on searchControl value, reading from signal
     this.filteredPosts$ = this.searchControl.valueChanges.pipe(
-      map((query: string) => this.postsStore.getAll().filter(post =>
+      map((query: string) => this.postsStore.getAll()().filter((post: Post) =>
         post.username.toLowerCase().includes(query.toLowerCase()) ||
         post.content.toLowerCase().includes(query.toLowerCase())
       )),
-      startWith(this.postsStore.getAll()),
+      startWith(this.postsStore.getAll()()),
       takeUntil(this.destroy$)
     );
   }

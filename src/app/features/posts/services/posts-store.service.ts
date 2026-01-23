@@ -1,14 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 import { CreatePostRequest, Post } from '../models/post.model';
 
 @Injectable({ providedIn: 'root' })
 export class PostsStoreService {
-  private posts: Post[] = [];
+  private posts = signal<Post[]>([]);
   private nextId = 1;
 
-  getAll(): Post[] {
-    return this.posts;
+  getAll() {
+    return this.posts.asReadonly();
   }
 
   add(req: CreatePostRequest): void {
@@ -21,6 +21,6 @@ export class PostsStoreService {
       createdAt: new Date(),
     };
 
-    this.posts = [post, ...this.posts];
+    this.posts.set([post, ...this.posts()]);
   }
 }
