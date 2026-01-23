@@ -1,12 +1,13 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 import { Post } from '../../models/post.model';
 
 @Component({
   selector: 'app-post-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   styleUrl: './post-card.component.scss',
   template: `
     <article class="card">
@@ -29,6 +30,10 @@ import { Post } from '../../models/post.model';
           alt="post image"
           loading="lazy"
         />
+
+        <footer class="post-card__footer">
+          <a [routerLink]="['/posts', post.id]" class="post-card__link">View Details</a>
+        </footer>
       </div>
     </article>
   `,

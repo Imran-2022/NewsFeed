@@ -33,3 +33,20 @@
   margin-top: 12px;
   border: 1px solid var(--border);
 }
+
+.post-card__footer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.post-card__link {
+  font-size: 13px;
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.post-card__link:hover {
+  opacity: 0.8;
+}
