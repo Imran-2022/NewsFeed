@@ -1,16 +1,16 @@
-import { Component, EventEmitter, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule, NgForm } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, Validators, FormGroup } from '@angular/forms';
 
 import { CreatePostRequest } from '../../models/post.model';
 
 @Component({
   selector: 'app-post-form',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   styleUrl: './post-form.component.scss',
   template: `
-    <form class="form" (ngSubmit)="submit()" #f="ngForm">
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
       <div class="form-row">
         <div class="field">
           <label class="label" for="userId">User Id</label>
@@ -18,16 +18,12 @@ import { CreatePostRequest } from '../../models/post.model';
             id="userId"
             class="control"
             type="number"
-            name="userId"
-            required
-            min="1"
-            [(ngModel)]="model.userId"
-            #userIdCtrl="ngModel"
+            formControlName="userId"
           />
           <div class="hint">Use a number like 1, 2, 3...</div>
-          <div class="error" *ngIf="userIdCtrl.invalid && (userIdCtrl.dirty || userIdCtrl.touched)">
-            <span *ngIf="userIdCtrl.errors?.['required']">User Id is required.</span>
-            <span *ngIf="userIdCtrl.errors?.['min']">User Id must be at least 1.</span>
+          <div class="error" *ngIf="userId.invalid && (userId.dirty || userId.touched)">
+            <span *ngIf="userId.errors?.['required']">User Id is required.</span>
+            <span *ngIf="userId.errors?.['min']">User Id must be at least 1.</span>
           </div>
         </div>
 
@@ -37,14 +33,11 @@ import { CreatePostRequest } from '../../models/post.model';
             id="username"
             class="control"
             type="text"
-            name="username"
-            required
+            formControlName="username"
             placeholder="e.g. imran"
-            [(ngModel)]="model.username"
-            #usernameCtrl="ngModel"
           />
-          <div class="error" *ngIf="usernameCtrl.invalid && (usernameCtrl.dirty || usernameCtrl.touched)">
-            <span *ngIf="usernameCtrl.errors?.['required']">Username is required.</span>
+          <div class="error" *ngIf="username.invalid && (username.dirty || username.touched)">
+            <span *ngIf="username.errors?.['required']">Username is required.</span>
           </div>
         </div>
       </div>
@@ -54,15 +47,12 @@ import { CreatePostRequest } from '../../models/post.model';
         <textarea
           id="content"
           class="control"
-          name="content"
-          required
+          formControlName="content"
           rows="4"
           placeholder="What's happening?"
-          [(ngModel)]="model.content"
-          #contentCtrl="ngModel"
         ></textarea>
-        <div class="error" *ngIf="contentCtrl.invalid && (contentCtrl.dirty || contentCtrl.touched)">
-          <span *ngIf="contentCtrl.errors?.['required']">Content is required.</span>
+        <div class="error" *ngIf="content.invalid && (content.dirty || content.touched)">
+          <span *ngIf="content.errors?.['required']">Content is required.</span>
         </div>
       </div>
 
@@ -72,14 +62,13 @@ import { CreatePostRequest } from '../../models/post.model';
           id="imageUrl"
           class="control"
           type="text"
-          name="imageUrl"
+          formControlName="imageUrl"
           placeholder="https://..."
-          [(ngModel)]="model.imageUrl"
         />
       </div>
 
       <div class="actions">
-        <button class="btn btn-primary" type="submit" [disabled]="f.invalid">
+        <button class="btn btn-primary" type="submit" [disabled]="form.invalid">
           Post
         </button>
       </div>
@@ -89,25 +78,33 @@ import { CreatePostRequest } from '../../models/post.model';
 export class PostFormComponent {
   @Output() postCreated = new EventEmitter<CreatePostRequest>();
 
-  @ViewChild('f') form!: NgForm;
+  form!: FormGroup;
 
-  model: CreatePostRequest = {
-    userId: 0,
-    username: '',
-    content: '',
-    imageUrl: '',
-  };
+  constructor(private readonly fb: FormBuilder) {
+    this.form = this.fb.group({
+      userId: [0, [Validators.required, Validators.min(1)]],
+      username: ['', Validators.required],
+      content: ['', Validators.required],
+      imageUrl: [''],
+    });
+  }
+
+  get userId() { return this.form.controls['userId']; }
+  get username() { return this.form.controls['username']; }
+  get content() { return this.form.controls['content']; }
+  get imageUrl() { return this.form.controls['imageUrl']; }
 
   submit(): void {
+    if (this.form.invalid) return;
+
     const payload: CreatePostRequest = {
-      userId: this.model.userId,
-      username: this.model.username.trim(),
-      content: this.model.content.trim(),
-      imageUrl: this.model.imageUrl?.trim() || undefined,
+      userId: this.form.value.userId!,
+      username: this.form.value.username!.trim(),
+      content: this.form.value.content!.trim(),
+      imageUrl: this.form.value.imageUrl?.trim() || undefined,
     };
 
     this.postCreated.emit(payload);
-
-    this.form.resetForm();
+    this.form.reset();
   }
 }
