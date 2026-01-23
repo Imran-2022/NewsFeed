@@ -1,0 +1,46 @@
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card__body {
+  padding: 16px;
+}
+
+.post-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.post-card__user {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.post-card__name {
+  font-weight: 700;
+}
+
+.post-card__meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-card__content {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.post-card__image {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+}

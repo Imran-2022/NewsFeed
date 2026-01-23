@@ -1,2 +1,16 @@
-<p>angular - single page application (SPA)</p>
-<router-outlet />
+<div class="app-shell">
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="brand">
+        <div class="brand__title">{{ title() }}</div>
+        <div class="brand__subtitle">Create posts and see them in the feed</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>
